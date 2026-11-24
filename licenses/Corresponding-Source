@@ -1,0 +1,11 @@
+Complete corresponding source for tts-eloquence 1.4.1-6.
+
+Provider, session code, patch and build script (tag v1.4.1-6):
+https://github.com/librebraille/tts-eloquence/archive/refs/tags/v1.4.1-6.tar.gz
+
+ReLoq-C engine, unmodified, revision 63030d3d5334a87c2acba67ece74d798f4d639d7:
+https://github.com/hozosch/Reloq-C/archive/63030d3d5334a87c2acba67ece74d798f4d639d7.tar.gz
+
+build.sh in the first archive applies patches/ to a copy of the second and builds
+the provider. The package recipe is packages/tts-eloquence in
+https://github.com/LibreBraille/openbread.
