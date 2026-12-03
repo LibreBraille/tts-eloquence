@@ -281,10 +281,15 @@ class Cases:
         self.assertRegex(recipe, r'id: openevv')
         self.assertNotRegex(recipe, r'(?m)^  (provides|replaces|conflicts):',
                             'Retired packages must not remain package aliases')
-        version = re.search(r'(?m)^  version: "([^"]+)"$', recipe).group(1)
-        self.assertRegex(re.search(r'(?m)^  source: (\S+)$', recipe).group(1),
-                         r'^https://\S+/v' + re.escape(version) + r'\.tar\.gz$')
-        self.assertIn('ELOQ_PACKAGE_VERSION "' + version + '"', (ROOT / 'session.h').read_text())
+        # The source is tagged with its own version only, as vX.Y.Z. The recipe's package
+        # version adds a revision after a dash and is not part of the source.
+        source = re.search(r'(?m)^  source: (\S+)$', recipe).group(1)
+        tag = re.fullmatch(r'https://github\.com/librebraille/tts-eloquence/archive/refs/tags/v(\d+\.\d+\.\d+)\.tar\.gz',
+                           source)
+        self.assertTrue(tag, 'source must be a tts-eloquence tag archive named vX.Y.Z: ' + source)
+        self.assertIn('ELOQ_SOURCE_VERSION "' + tag.group(1) + '"', (ROOT / 'session.h').read_text())
+        notice = (PACKAGE_DIR / 'opt/share/licenses/tts-eloquence/Corresponding-Source').read_text()
+        self.assertIn(source, notice, 'the notice must point at the archive the package was built from')
         files = {path.relative_to(PACKAGE_DIR).as_posix() for path in PACKAGE_DIR.rglob('*') if path.is_file()}
         self.assertIn('opt/share/tts-eloquence/dictionaries/ENUmain.dic', files)
         self.assertIn('opt/share/licenses/tts-eloquence/Corresponding-Source', files)

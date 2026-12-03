@@ -39,7 +39,7 @@ static void runtime_name(const struct runtime_image *image,char name[64])
  uint64_t fields[]={(uint64_t)image->stat.st_dev,(uint64_t)image->stat.st_ino,(uint64_t)image->stat.st_size,
   (uint64_t)image->stat.st_mtim.tv_sec,(uint64_t)image->stat.st_mtim.tv_nsec,(uint64_t)image->stat.st_ctim.tv_sec,(uint64_t)image->stat.st_ctim.tv_nsec};
  uint64_t key=runtime_hash(UINT64_C(1469598103934665603),fields,sizeof fields);
- key=runtime_hash(key,ELOQ_PACKAGE_VERSION,strlen(ELOQ_PACKAGE_VERSION));key=runtime_hash(key,ELOQ_BUILD_ID,strlen(ELOQ_BUILD_ID));
+ key=runtime_hash(key,ELOQ_SOURCE_VERSION,strlen(ELOQ_SOURCE_VERSION));key=runtime_hash(key,ELOQ_BUILD_ID,strlen(ELOQ_BUILD_ID));
  const char *prefix=getenv("NLS_AUDIO_ROOT");if(prefix)key=runtime_hash(key,prefix,strlen(prefix));
  snprintf(name,64,"s-%016" PRIx64 ".sock",key);
 }

@@ -4,7 +4,7 @@
 #include <stddef.h>
 #define ELOQ_TEXT_LIMIT 16384
 #define ELOQ_SESSION_FALLBACK (-1)
-#define ELOQ_PACKAGE_VERSION "1.4.1-6"
+#define ELOQ_SOURCE_VERSION "0.6.1"
 #ifndef ELOQ_BUILD_ID
 #define ELOQ_BUILD_ID "development-unpackaged-build"
 #endif
